@@ -30,6 +30,7 @@ concurrency:
 
 jobs:
   analyze:
+    if: github.server_url == 'https://github.com'  # Pages/浏览器/镜像系 action 只在 GitHub 侧
     name: Analyze · 安全扫描
     runs-on: ubuntu-latest
     strategy:
@@ -38,7 +39,7 @@ jobs:
         language: [javascript-typescript]
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
